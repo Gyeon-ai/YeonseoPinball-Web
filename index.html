@@ -24,6 +24,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&amp;family=Press+Start+2P&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
   <link rel='stylesheet' href='assets/style.scss' />
+  <script>
+    // 큰 화면 배율(2026-12-01): 창 폭이 1920보다 넓으면 그 비율만큼 설정창·이름표·타이머·알림과 캔버스 위 상자를 키운다.
+    // 브라우저 확대·축소와 상관없는 창 폭(outerWidth)으로 정해서, 브라우저를 축소하면 화면 전체가 같이 줄어든다.
+    // 값은 CSS --ui-scale(assets/style.scss 맨 아래)과 window.__uiScale(src/rouletteRenderer.ts)에 같이 넣는다.
+    (function () {
+      function update() {
+        var scale = Math.max(1, (window.outerWidth || window.innerWidth) / 1920);
+        window.__uiScale = scale;
+        document.documentElement.style.setProperty('--ui-scale', String(scale));
+      }
+      update();
+      window.addEventListener('resize', update);
+    })();
+  </script>
 </head>
 <body>
 <script type="module" src="./src/index.ts"></script>

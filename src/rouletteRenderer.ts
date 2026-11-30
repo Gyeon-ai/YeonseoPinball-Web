@@ -40,6 +40,16 @@ export type RenderParameters = {
 const MAX_DISPLAY_WIDTH = 1920;
 // 타이머 상자와 당첨 상자 사이를 더 띄우는 거리(CSS px)
 const WINNER_PANEL_DROP = 16;
+
+/** 큰 화면 배율(2026-12-01, index.html의 작은 스크립트가 max(1, 창 폭 / 1920)으로 넣음). 1920 이하 화면은 1 */
+function uiScale(): number {
+  return (globalThis as { __uiScale?: number }).__uiScale || 1;
+}
+
+/** 타이머 설정 상자를 1.15배 더 키운 비율(assets/style.scss, 751px 넘는 화면만). 당첨 상자 폭은 이 값으로 나눠 그대로 둔다 */
+function timerExtraScale(): number {
+  return typeof matchMedia === 'function' && matchMedia('(min-width: 751px)').matches ? 1.15 : 1;
+}
 const PERSONACON_URLS = [
   new URL('../assets/personacons/01-month.png', import.meta.url),
   new URL('../assets/personacons/03-month.png', import.meta.url),
@@ -99,7 +109,8 @@ export class RouletteRenderer {
       const realSize = entries ? entries[0].contentRect : this._canvas.getBoundingClientRect();
       if (realSize.width <= 0 || realSize.height <= 0) return;
 
-      const width = Math.max(realSize.width / 2, 640);
+      // 큰 화면 배율만큼 장면 캔버스를 좁혀서 캔버스에 그리는 미니맵·순위·당첨 상자를 같이 키운다(2026-12-01)
+      const width = Math.max(realSize.width / 2, 640) / uiScale();
       const height = (width / realSize.width) * realSize.height;
       this._sceneCanvas.width = width;
       this._sceneCanvas.height = height;
@@ -305,12 +316,12 @@ export class RouletteRenderer {
     const cssScale = width / canvasRect.width;
     const settingsRect = document.getElementById('settings')?.getBoundingClientRect();
     const settingsTop = settingsRect?.height ? settingsRect.top : canvasRect.bottom - 150;
-    const roomBelowTimer = (settingsTop - timerRect.bottom - 30 - WINNER_PANEL_DROP) / 156;
+    const roomBelowTimer = (settingsTop - timerRect.bottom - 30 - WINNER_PANEL_DROP) / (156 * uiScale());
     const winnerScale = Math.max(1, Math.min(2, canvasRect.width / 960, roomBelowTimer));
-    const panelWidth = Math.min(timerRect.width * winnerScale * cssScale, width - 32 * cssScale);
+    const panelWidth = Math.min((timerRect.width / timerExtraScale()) * winnerScale * cssScale, width - 32 * cssScale);
     const panelX = (timerRect.left + timerRect.width / 2 - canvasRect.left) * cssScale - panelWidth / 2;
     const panelY = (timerRect.bottom - canvasRect.top + 14 + WINNER_PANEL_DROP) * cssScale;
-    const panelHeight = Math.min(156 * winnerScale * cssScale, height - panelY - 16 * cssScale);
+    const panelHeight = Math.min(156 * uiScale() * winnerScale * cssScale, height - panelY - 16 * cssScale);
     if (panelHeight < 72 * cssScale) return;
 
     ctx.save();

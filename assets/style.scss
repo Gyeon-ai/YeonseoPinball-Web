@@ -719,3 +719,23 @@ div.toast {
     transform: translate(-50%, 0);
   }
 }
+
+// ── 큰 화면 배율(2026-12-01) ──
+// 창 폭이 1920보다 넓으면 --ui-scale(index.html의 작은 스크립트가 max(1, 창 폭 / 1920)으로 넣음)만큼 화면 위 상자들을 키운다.
+// 캔버스에 그리는 미니맵·순위·당첨 상자는 src/rouletteRenderer.ts가 같은 배율로 키운다. 1920 이하 화면은 배율 1이라 그대로다.
+#settings,
+.brand-mark,
+.result-timer-overlay,
+div.toast {
+  zoom: var(--ui-scale, 1);
+}
+
+// 751px 넘는 화면: 타이머 설정 상자만 1.15배 더 키우고(당첨 상자 폭은 rouletteRenderer.ts에서 1.15로 나눠 그대로 둠),
+// 당첨 상자 가운데가 화면 세로 가운데 오도록 타이머를 내린다. 실제 위치 = top × 배율 × 1.15.
+// (50vh - 간격 30) ÷ (배율 × 1.15) - 타이머 높이 160 - 당첨 상자 절반 156 ÷ 1.15 = ... - 295.65px. 지금 자리(105px = 91px × 1.15)보다 위로는 안 올린다.
+@media (min-width: 751px) {
+  .result-timer-overlay {
+    zoom: calc(var(--ui-scale, 1) * 1.15);
+    top: max(91px, calc((50vh - 30px) / (var(--ui-scale, 1) * 1.15) - 295.65px));
+  }
+}
