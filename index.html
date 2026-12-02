@@ -30,6 +30,8 @@
     // 값은 CSS --ui-scale(assets/style.scss 맨 아래)과 window.__uiScale(src/rouletteRenderer.ts)에 같이 넣는다.
     (function () {
       function update() {
+        // 이름표를 미니맵과 같은 비율로 줄인다(미니맵은 화면 폭 1280px보다 좁으면 비례해 줄어듦, 힌콕과 같음)
+        document.documentElement.style.setProperty('--mm-scale', String(Math.min(1, window.innerWidth / 1280)));
         var scale = Math.max(1, (window.outerWidth || window.innerWidth) / 1920);
         window.__uiScale = scale;
         document.documentElement.style.setProperty('--ui-scale', String(scale));
@@ -428,8 +430,9 @@
   }
 </script>
 <h1 class="sr-only">연서 핀볼 - 랜덤 추첨기</h1>
+<!-- 2026-12-03 사용자 "결희꺼랑 연서꺼도 해줄래?"(마이곰이처럼 힌콕 이름표 모양): 미니맵 위에 미니맵 폭(208px), 왼쪽 작은 네모 칸에 기존 사이트 아이콘(사용자 "ㄴㄴ 결희랑 연서는 기존 아이콘"), 글씨는 가운데 -->
 <header class="brand-mark" aria-label="연서 핀볼">
-  <img src="assets/yeonseo-pinball-icon-512.png?v=yeonseo-sd-v4" alt="" width="76" height="76" decoding="async">
+  <i class="brand-ball" aria-hidden="true"><img src="assets/yeonseo-pinball-icon-512.png?v=yeonseo-sd-v4" alt="" width="40" height="40"></i>
   <strong>연서 핀볼</strong>
 </header>
 <div id="settings" class="settings">
