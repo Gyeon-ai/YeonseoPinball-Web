@@ -13,7 +13,9 @@ export const Translations = {
     'Wheel of fortune': 'Wheel of fortune',
     BubblePop: 'BubblePop',
     'Pot of greed': 'Pot of greed',
-    'Yoru ni Kakeru': 'Into The Night (by item4)',
+    'Starfall Carnival': 'Starfall Carnival',
+    'Wheel of Hell': 'Wheel of Hell',
+    'Crossroads of Fate': 'Crossroads of Fate',
     'Shake!': 'Shake!',
     'Input names separated by commas or line feed here': 'Input names separated by commas or line feed here',
     'This program is freeware and may be used freely anywhere, including in broadcasts and videos.':
@@ -35,7 +37,9 @@ export const Translations = {
     'Wheel of fortune': '운명의 수레바퀴',
     BubblePop: '버블팝',
     'Pot of greed': '욕망의 항아리',
-    'Yoru ni Kakeru': '밤을 달리다 (by item4)',
+    'Starfall Carnival': '별똥별 축제',
+    'Wheel of Hell': '지옥의 수레바퀴',
+    'Crossroads of Fate': '운명의 갈림길',
     'Shake!': '흔들기!',
     'Input names separated by commas or line feed here': '이름들을 쉼표나 엔터로 구분해서 넣어주세요',
     'This program is freeware and may be used freely anywhere, including in broadcasts and videos.':
