@@ -228,8 +228,8 @@ export class Roulette extends EventTarget {
       }
     });
     this.addUiObject(minimap);
+    // 화면을 꾹 눌러 2배속 하는 기능은 쓰지 않는다. 화면에 붙이지 않아 속도는 항상 1배다.
     this.fastForwarder = this.createFastForwader();
-    this.addUiObject(this.fastForwarder);
     this._stage = stages[0];
     this._loadMap();
   }
