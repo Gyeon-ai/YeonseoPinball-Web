@@ -1,0 +1,12 @@
+{
+  "site": "연서",
+  "images": {
+    "keyEnv": "PERSONACON_KEY",
+    "magic": "NWPC1",
+    "dirs": [
+      "assets/personacons"
+    ],
+    "label": "그림"
+  },
+  "manifestIcons": true
+}
