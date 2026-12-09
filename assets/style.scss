@@ -120,7 +120,9 @@ canvas {
   height: 56px;
   padding: 0 6px;
   background: var(--dot-band);
-  box-shadow: 0 -3px 0 var(--dot-line), 0 3px 0 var(--dot-line), -3px 0 0 var(--dot-line), 3px 0 0 var(--dot-line), inset 0 0 0 1px var(--dot-line);
+  // 2026-12-09 사용자 "색이 따로 놀잖아 맞춰줘봐": 연서만 --dot-line(#a681c4)이 미니맵 틀(DOT_LINE #d9bfee)보다 진해서 이름표 테두리를 미니맵 틀 색으로 맞춤
+  --tag-line: #d9bfee;
+  box-shadow: 0 -3px 0 var(--tag-line), 0 3px 0 var(--tag-line), -3px 0 0 var(--tag-line), 3px 0 0 var(--tag-line), inset 0 0 0 1px var(--tag-line);
   pointer-events: none;
 
   // 기존 사이트 아이콘을 담는 작은 네모 칸(힌콕 .brand-ball과 같은 크기·테두리)
@@ -130,7 +132,7 @@ canvas {
     width: 44px;
     height: 44px;
     background: var(--dot-band);
-    box-shadow: 0 0 0 2px var(--dot-line);
+    box-shadow: 0 0 0 2px var(--tag-line);
 
     img {
       position: absolute;
