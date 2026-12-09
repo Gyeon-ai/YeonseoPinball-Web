@@ -280,6 +280,7 @@ export class Roulette extends EventTarget {
     canvas.addEventListener('contextmenu', (e) => {
       e.preventDefault();
     });
+
   }
 
   private _loadMap() {
