@@ -9,7 +9,7 @@ test('reset clears old round state and rebuilds the map after clearing physics',
   const calls = [];
   const game = Object.create(Roulette.prototype);
   Object.assign(game, {
-    _clock: new FixedStepClock(), _isRunning: true, _timeScale: 0.2,
+    _clock: new FixedStepClock(60), _isRunning: true, _timeScale: 0.2,
     _effects: [{}], _winner: {}, _winners: [{}], _marbles: [{}], _goalDist: 1,
     _stage: { entities: [] },
     physics: { clearMarbles() { calls.push('marbles'); }, clear() { calls.push('map'); }, createStage() { calls.push('rebuild'); } },
@@ -32,7 +32,7 @@ test('empty or duplicate starts do not activate physics or reset the current clo
   const game = Object.create(Roulette.prototype);
   let starts = 0;
   Object.assign(game, {
-    _clock: new FixedStepClock(), _isRunning: false, _marbles: [],
+    _clock: new FixedStepClock(60), _isRunning: false, _marbles: [],
     physics: { start() { starts++; } }, _camera: { startFollowingMarbles() {} },
   });
   game.start(); assert.equal(starts, 0);
@@ -46,7 +46,7 @@ test('renderer and obstacles receive the same interpolation value', () => {
   const game = Object.create(Roulette.prototype);
   let physicsAlpha, params;
   Object.assign(game, {
-    _stage: {}, _clock: new FixedStepClock(), _uiObjects: [],
+    _stage: {}, _clock: new FixedStepClock(60), _uiObjects: [],
     physics: { getEntities(alpha) { physicsAlpha = alpha; return []; } },
     _renderer: { width: 1280, height: 720, render(value) { params = value; } },
   });

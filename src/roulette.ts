@@ -2,7 +2,7 @@ import { Camera } from './camera';
 import { canvasHeight, canvasWidth, initialZoom, Skills, Themes, zoomThreshold } from './data/constants';
 import { type StageDef, stages } from './data/maps';
 import { FastForwader } from './fastForwader';
-import { FixedStepClock } from './fixed-step-clock';
+import { FixedStepClock, PHYSICS_HZ } from './fixed-step-clock';
 import type { GameObject } from './gameObject';
 import type { IPhysics } from './IPhysics';
 import { Marble } from './marble';
@@ -19,10 +19,16 @@ import type { UIObject } from './UIObject';
 import { bound } from './utils/bound.decorator';
 import { parseName, shuffle } from './utils/utils';
 
+/** `?hz=60` in the address goes back to the previous 60 physics steps per second. */
+function physicsHz(): number {
+  if (typeof location === 'undefined') return PHYSICS_HZ;
+  return new URLSearchParams(location.search).get('hz') === '60' ? 60 : PHYSICS_HZ;
+}
+
 export class Roulette extends EventTarget {
   private _marbles: Marble[] = [];
 
-  private readonly _clock = new FixedStepClock();
+  private readonly _clock = new FixedStepClock(physicsHz());
   private _timeScale = 1;
   private _speed = 1;
 
@@ -132,7 +138,8 @@ export class Roulette extends EventTarget {
 
     for (let i = 0; i < this._marbles.length; i++) {
       const marble = this._marbles[i];
-      marble.update(deltaTime, timeScale);
+      // The stuck check compares distance moved per step, so scale it with the step length.
+      marble.update(deltaTime, timeScale * (deltaTime / (1000 / 60)));
       if (marble.skill === Skills.Impact) {
         this._effects.push(new SkillEffect(marble.x, marble.y));
         this.physics.impact(marble.id);

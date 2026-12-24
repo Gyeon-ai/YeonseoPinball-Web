@@ -1,10 +1,20 @@
+/** Physics steps per second. */
+export const PHYSICS_HZ = 144;
+
 /** Fixed simulation steps with bounded catch-up, without modulo time loss. */
 export class FixedStepClock {
-  readonly stepMs = 1000 / 60;
+  readonly stepMs: number;
+  /** Catch-up limit per frame: 200 ms of physics at any rate (12 steps at 60 Hz). */
+  private readonly maxSteps: number;
   private previous: number | null = null;
   private accumulated = 0;
   simulatedMs = 0;
   droppedMs = 0;
+
+  constructor(hz: number = PHYSICS_HZ) {
+    this.stepMs = 1000 / hz;
+    this.maxSteps = Math.ceil((12 * hz) / 60);
+  }
 
   reset(): void {
     this.previous = null;
@@ -22,7 +32,7 @@ export class FixedStepClock {
     this.droppedMs += Math.max(0, requested - this.accumulated);
     let count = 0;
     // Bound work in a frame. Under sustained overload, real speed can be below the selected speed.
-    while (this.accumulated + 1e-7 >= this.stepMs && count < 12) {
+    while (this.accumulated + 1e-7 >= this.stepMs && count < this.maxSteps) {
       step(this.stepMs);
       this.accumulated = Math.max(0, this.accumulated - this.stepMs);
       this.simulatedMs += this.stepMs;
