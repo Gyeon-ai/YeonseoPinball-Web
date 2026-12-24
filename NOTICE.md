@@ -13,6 +13,7 @@ This project is based on [Marble Roulette](https://github.com/lazygyu/roulette).
 
 - [box2d-wasm](https://github.com/Birch-san/box2d-wasm) — Zlib License. The package also contains `wasm-feature-detect` components under Apache License 2.0.
 - [Font Awesome Free](https://fontawesome.com/license/free) — SVG icons under CC BY 4.0. The attribution comments embedded in the SVG files are preserved.
+- Fonts in `assets/fonts` (Noto Sans KR, Do Hyeon, Press Start 2P, Galmuri11) — SIL Open Font License 1.1. License texts are in `assets/fonts/licenses`.
 
 ## Project-specific image assets
 

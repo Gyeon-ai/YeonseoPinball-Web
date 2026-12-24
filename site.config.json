@@ -8,5 +8,6 @@
     ],
     "label": "그림"
   },
-  "manifestIcons": true
+  "manifestIcons": true,
+  "dotFonts": true
 }

@@ -20,9 +20,9 @@
   <meta property="og:site_name" content="연서 핀볼">
   <meta property="og:type" content="website">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&amp;family=Press+Start+2P&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap">
+  <link rel="stylesheet" href="assets/fonts/do-hyeon.css">
+  <link rel="stylesheet" href="assets/fonts/press-start-2p.css">
+  <link rel="stylesheet" href="assets/fonts/noto-sans-kr.css">
   <link rel='stylesheet' href='assets/style.scss' />
   <script>
     // 큰 화면 배율(2026-12-01): 창 폭이 1920보다 넓으면 그 비율만큼 설정창·이름표·타이머·알림과 캔버스 위 상자를 키운다.
@@ -66,7 +66,7 @@
     const names = getNames();
     window.roulette.setMarbles(names);
     ready = names.length > 0;
-    localStorage.setItem('yeonseo_pinball_names', names.join(','));
+    window.savedNames.save('yeonseo_pinball_names', names.join(','));   // 7일 뒤 삭제(src/savedNames.ts)
     switch (winnerType) {
       case 'first':
         setWinnerRank(1);
@@ -233,8 +233,9 @@
 
     if (namesFromUrl) {
       document.querySelector('#in_names').value = namesFromUrl.replace(/,/g, '\n');
+      window.savedNames.touch('yeonseo_pinball_names');
     } else {
-      const savedNames = localStorage.getItem('yeonseo_pinball_names');
+      const savedNames = window.savedNames.load('yeonseo_pinball_names');
       if (savedNames) {
         document.querySelector('#in_names').value = savedNames;
       } else {
