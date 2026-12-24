@@ -29,7 +29,7 @@ test('all map boxes retain Yeonseo colour and restore a matching outline', () =>
       })));
       assert.equal(fills.length, boxes.length);
       assert.deepEqual(outlines, fills, 'outline matches the fill colour, geometry and rotation');
-      assert.ok(outlines.every(outline => outline.colour === '#f0c9db'));
+      assert.ok(outlines.every(outline => outline.colour === '#ff9fc4'));
     }
   }
 });
